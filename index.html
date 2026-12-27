@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#080006">
+<title>Секретное послание</title>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<style>
+*{box-sizing:border-box} body{margin:0;min-height:100vh;background:radial-gradient(ellipse at center,#30000d 0%,#100008 45%,#050005 100%);color:#ff3157;font-family:Georgia,serif;display:flex;align-items:center;justify-content:center;text-align:center;overflow:hidden}
+main{width:min(92vw,520px);padding:28px 20px;position:relative;z-index:1}
+h1{font-size:clamp(28px,8vw,46px);text-shadow:0 0 18px #ff174d;margin:8px 0 18px}
+p{font-size:20px;line-height:1.55;color:#ffd3dc}
+.heart{font-size:100px;line-height:1;filter:drop-shadow(0 0 22px #ff174d);animation:pulse 1.15s infinite}
+@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.13)}}
+button{border:1px solid #ff3157;background:#8f0026;color:white;border-radius:28px;padding:15px 24px;font-size:17px;margin-top:18px;box-shadow:0 0 22px #a00038;cursor:pointer}
+#secret{display:none;margin-top:24px;padding:20px;border:1px solid #a51b42;border-radius:18px;background:#17000b;color:#ffe1e7;font-size:21px;line-height:1.5}
+small{display:block;color:#b87989;margin-top:22px}
+.spark{position:fixed;bottom:-30px;color:#ff3157;opacity:.65;animation:rise linear infinite;pointer-events:none}
+@keyframes rise{to{transform:translateY(-110vh) rotate(360deg);opacity:0}}
+</style>
+</head>
+<body>
+<main>
+<div class="heart">♥</div>
+<h1>У меня есть кое-что для тебя</h1>
+<p>Иногда самые важные слова хочется сказать особенно…</p>
+<button id="open">Открыть секретное сообщение 💌</button>
+<div id="secret">Ты очень дорогой мне человек. ❤️<br>Пусть этот маленький сюрприз напомнит тебе, как много ты значишь.</div>
+<small>Только для тебя ❤️</small>
+</main>
+<script>
+const tg=window.Telegram?.WebApp;
+if(tg){tg.ready();tg.expand(); if(tg.setHeaderColor)tg.setHeaderColor("#100008");}
+document.getElementById("open").addEventListener("click",()=>{
+ document.getElementById("secret").style.display="block";
+ document.getElementById("open").style.display="none";
+ if(tg?.HapticFeedback)tg.HapticFeedback.impactOccurred("medium");
+});
+for(let i=0;i<18;i++){let s=document.createElement("span");s.className="spark";s.textContent=Math.random()>.5?"♥":"✦";s.style.left=Math.random()*100+"vw";s.style.animationDuration=(7+Math.random()*9)+"s";s.style.animationDelay=(-Math.random()*12)+"s";s.style.fontSize=(12+Math.random()*20)+"px";document.body.appendChild(s);}
+</script>
+</body></html>
